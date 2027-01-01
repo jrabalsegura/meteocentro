@@ -1,4 +1,4 @@
-FROM docker.io/library/node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM docker.io/library/node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
@@ -6,7 +6,7 @@ COPY frontend/ ./
 COPY config/provinces.geojson /app/config/provinces.geojson
 RUN npm run build
 
-FROM docker.io/library/nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM docker.io/library/nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 COPY deploy/nginx/container.conf /etc/nginx/nginx.conf
 COPY --chmod=755 deploy/containers/web-entrypoint.sh /usr/local/bin/web-entrypoint
 COPY --from=build /app/frontend/dist /usr/share/nginx/html
